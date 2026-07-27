@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, FolderKanban, FileText, TrendingUp, Eye } from "lucide-react"
 // Charts are rendered by client components in `components/admin/charts`
 import { PageViewsChart, TopPagesChart } from '../../components/admin/charts'
+import ChatWidget from "@/components/chat/ChatWidget"
 
 // Sample analytics data
 const pageViewsData = [
@@ -159,7 +160,9 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
         </div>
+    
       </main>
+          
     </div>
   )
 }

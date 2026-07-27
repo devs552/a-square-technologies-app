@@ -45,6 +45,7 @@ const handleLogin = async (e: React.FormEvent) => {
     localStorage.setItem("adminEmail", data.data.email);
     localStorage.setItem("adminName", data.data.name);
     localStorage.setItem("adminRole", data.data.role);
+    localStorage.setItem("adminId", data.data._id);
 
     // Redirect
     setTimeout(() => router.push("/admin"), 1000);

@@ -88,14 +88,17 @@ const handleSubmit = async (e: React.FormEvent) => {
     const form = new FormData();
 
     Object.keys(formData).forEach((key) => {
-      form.append(key, formData[key]);
+      // Skip appending image if it's just a string (existing URL) and unchanged —
+      // still fine to append as-is, but if it's null/undefined, skip it
+      if (formData[key] !== null && formData[key] !== undefined) {
+        form.append(key, formData[key]);
+      }
     });
 
     if (editingMember) {
       await fetch(`/api/team/${editingMember._id}`, {
         method: "PUT",
-        body: JSON.stringify(formData),
-        headers: { "Content-Type": "application/json" },
+        body: form, // ✅ use FormData, same as POST — no Content-Type header needed, browser sets it with boundary
       });
     } else {
       await fetch("/api/team", {
@@ -106,7 +109,6 @@ const handleSubmit = async (e: React.FormEvent) => {
 
     fetchMembers();
     setIsDialogOpen(false);
-
   } catch (err) {
     console.error(err);
   }

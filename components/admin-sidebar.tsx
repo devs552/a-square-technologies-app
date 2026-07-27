@@ -27,6 +27,7 @@ const navItems = [
   { href: "/admin/contacts", icon: Contact, label: "Contact Us" },
   {href: "/admin/hiring", icon: Briefcase, label: "Hiring"},
   {href: "/admin/applications", icon: FileText, label: "Applications"},
+  {href: "/admin/chat", icon: FolderKanban, label: "Chat"},
   { href: "/admin/settings", icon: Settings, label: "Settings" },
 ]
 
