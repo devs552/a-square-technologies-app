@@ -166,15 +166,15 @@ export default function AboutPage() {
                     </div>
 
                     <div className="flex items-center gap-3 pt-4 border-t">
-                      <Button size="sm" variant="ghost" className="h-9">
+                      <Button size="sm" variant="ghost" className="h-9" onClick={() => window.open(`mailto:${member.email}`, "_blank")}>
                         <Mail className="w-4 h-4 mr-2" />
                         Email
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-9">
+                      <Button size="sm" variant="ghost" className="h-9" onClick={() => window.open(member.linkedin, "_blank")}  >
                         <Linkedin className="w-4 h-4 mr-2" />
                         LinkedIn
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-9">
+                      <Button size="sm" variant="ghost" className="h-9" onClick={() => window.open(member.twitter, "_blank")}>
                         <Twitter className="w-4 h-4 mr-2" />
                         Twitter
                       </Button>
