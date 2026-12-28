@@ -53,6 +53,13 @@ export default function ContactPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
+  const handleSendAnother = () => {
+ console.log("Send another message clicked")
+     setSuccess(false)
+  //  setFormData({ name: "", email: "", phone: "", company: "", subject: "", message: "" })
+   
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -95,7 +102,7 @@ export default function ContactPage() {
                         <p className="text-muted-foreground max-w-sm">
                           Thank you for reaching out. We'll get back to you within 24 hours.
                         </p>
-                        <Button variant="outline" onClick={() => setSuccess(false)}>
+                        <Button type="button" variant="outline" onClick={handleSendAnother}>
                           Send Another Message
                         </Button>
                       </div>
@@ -114,7 +121,7 @@ export default function ContactPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <Label htmlFor="phone">Phone Number</Label>
-                            <Input id="phone" name="phone" type="tel" placeholder="+1 (555) 123-4567" value={formData.phone} onChange={handleChange} />
+                            <Input id="phone" name="phone" type="tel" placeholder="+92 335 5279329" value={formData.phone} onChange={handleChange} />
                           </div>
                           <div className="space-y-2">
                             <Label htmlFor="company">Company Name</Label>
@@ -149,9 +156,9 @@ export default function ContactPage() {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     {[
-                      { icon: MapPin, title: "Office Address", content: <>123 Tech Park, Innovation District<br />Silicon Valley, CA 94025<br />United States</>, color: "primary" },
-                      { icon: Phone, title: "Phone", content: <>+1 (555) 123-4567<br />+1 (555) 987-6543</>, color: "accent" },
-                      { icon: Mail, title: "Email", content: <>info@asquaretech.com<br />sales@asquaretech.com</>, color: "primary" },
+                      { icon: MapPin, title: "Office Address", content: <>Islamabad<br />Pakistan</>, color: "primary" },
+                      { icon: Phone, title: "Phone", content: <>+92 335 5279329</>, color: "accent" },
+                      { icon: Mail, title: "Email", content: <>devs856546@gmail.com</>, color: "primary" },
                       { icon: Clock, title: "Business Hours", content: <>Monday - Friday: 9:00 AM - 6:00 PM<br />Saturday: 10:00 AM - 4:00 PM<br />Sunday: Closed</>, color: "accent" },
                     ].map((item, index) => {
                       const Icon = item.icon

@@ -86,7 +86,7 @@ useEffect(() => {
         <div className="max-w-7xl mx-auto">
           <FadeInScale>
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Why A Square Technologies?</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Why A Sqaure Hub?</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 We invest in our people and create an environment where talent thrives.
               </p>
@@ -177,7 +177,7 @@ useEffect(() => {
               <div>
                 <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">Our Culture</h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  At A Square Technologies, we believe that great work comes from great teams. Our culture is built on
+                  At A Sqaure Hub, we believe that great work comes from great teams. Our culture is built on
                   trust, respect, and a shared commitment to excellence.
                 </p>
                 <ul className="space-y-4">

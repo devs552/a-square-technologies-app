@@ -1,17 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { Inter, Orbitron } from "next/font/google"
 import "./globals.css"
 
 import ChatVisibility from "@/components/ChatVisibility"
+import { EffectsToggle } from "@/components/effects-toggle"
 
-
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron" })
 
 export const metadata: Metadata = {
-  title: "A Square Technologies - Innovative Tech Solutions",
+  title: "A Sqaure Hub - Innovative Tech Solutions",
   description:
     "Leading provider of cloud computing, AI/ML solutions, cybersecurity, digital marketing, and software development services",
   generator: "Company Website",
@@ -33,10 +32,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" className={`dark ${inter.variable} ${orbitron.variable}`}>
+      <body className="font-sans antialiased">
         {children}
-<ChatVisibility />
+        <ChatVisibility />
+        <EffectsToggle />
       </body>
     </html>
   )

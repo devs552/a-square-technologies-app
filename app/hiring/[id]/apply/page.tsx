@@ -150,7 +150,7 @@ export default function ApplyPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div className="space-y-2">
                           <Label htmlFor="phone">Phone *</Label>
-                          <Input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleChange} required />
+                          <Input id="phone" name="phone" type="tel" placeholder="+92 335 5279329" value={formData.phone} onChange={handleChange} required />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="location">Current Location</Label>

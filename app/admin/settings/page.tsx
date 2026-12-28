@@ -13,10 +13,10 @@ import { Save, Building2, Globe, Bell, Shield, Palette } from "lucide-react"
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState({
-    companyName: "A Square Technologies",
-    companyEmail: "info@asquaretech.com",
-    companyPhone: "+1 (555) 123-4567",
-    companyAddress: "123 Tech Park, Innovation District, Silicon Valley, CA 94025",
+    companyName: "A Sqaure Hub",
+    companyEmail: "devs856546@gmail.com",
+    companyPhone: "+92 335 5279329",
+    companyAddress: "Islamabad, Pakistan",
     companyDescription:
       "Empowering businesses with innovative technology solutions and digital transformation expertise.",
     websiteUrl: "https://asquaretech.com",

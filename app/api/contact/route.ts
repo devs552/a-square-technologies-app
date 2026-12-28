@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import connectDB from "@/lib/connectDB";
 import Contact from "@/lib/models/Contact"
+import { sendContactEmails } from "@/lib/sendContactEmails"
 
 export async function GET(req: NextRequest) {
   await connectDB()
@@ -46,8 +47,10 @@ export async function POST(req: NextRequest) {
     }
 
     const contact = await Contact.create({ name, email, phone, company, subject, message })
+    await sendContactEmails({ name, email, phone, company, subject, message })
     return NextResponse.json({ success: true, data: contact }, { status: 201 })
-  } catch (err: any) {
-    return NextResponse.json({ success: false, message: err.message }, { status: 500 })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Contact submission failed."
+    return NextResponse.json({ success: false, message }, { status: 500 })
   }
 }

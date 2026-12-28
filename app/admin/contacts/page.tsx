@@ -74,13 +74,13 @@ export default function AdminContactsPage() {
       <main className="flex-1 ml-64 p-8">
         <div className="max-w-7xl mx-auto">
 
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Contact Submissions</h1>
               <p className="text-muted-foreground">View and manage all contact form submissions.</p>
             </div>
             {/* stats badge */}
-            <Badge variant="secondary" className="text-sm px-4 py-2">
+            <Badge variant="secondary" className="w-fit text-sm px-4 py-2">
               {total} total submissions
             </Badge>
           </div>
@@ -95,7 +95,7 @@ export default function AdminContactsPage() {
                   </CardDescription>
                 </div>
                 {/* Search */}
-                <div className="relative w-72">
+                <div className="relative w-full sm:w-72">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     placeholder="Search by name, email..."
@@ -119,7 +119,8 @@ export default function AdminContactsPage() {
                 </div>
               ) : (
                 <>
-                  <Table>
+                  <div className="w-full overflow-x-auto rounded-lg border border-border">
+                  <Table className="min-w-[900px]">
                     <TableHeader>
                       <TableRow>
                         <TableHead>#</TableHead>
@@ -174,14 +175,15 @@ export default function AdminContactsPage() {
                       ))}
                     </TableBody>
                   </Table>
+                  </div>
 
                   {/* Pagination */}
                   {totalPages > 1 && (
-                    <div className="flex items-center justify-between mt-6 pt-4 border-t border-border">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-6 pt-4 border-t border-border">
                       <p className="text-sm text-muted-foreground">
                         Page {page} of {totalPages}
                       </p>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Button
                           variant="outline"
                           size="sm"
@@ -229,19 +231,19 @@ export default function AdminContactsPage() {
 
       {/* View Dialog */}
       <Dialog open={!!viewContact} onOpenChange={() => setViewContact(null)}>
-        <DialogContent className="sm:max-w-[560px]">
+        <DialogContent className="w-[calc(100%-1.5rem)] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl p-5 sm:max-w-[560px] sm:p-6">
           <DialogHeader>
             <DialogTitle>Contact Submission</DialogTitle>
           </DialogHeader>
           {viewContact && (
             <div className="space-y-5 pt-2">
               {/* Person info */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-start gap-3">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg flex-shrink-0">
                   {viewContact.name?.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground text-lg">{viewContact.name}</p>
+                  <p className="font-semibold text-foreground text-lg break-words">{viewContact.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {new Date(viewContact.createdAt).toLocaleDateString("en-US", {
                       weekday: "long", year: "numeric", month: "long", day: "numeric",
@@ -255,7 +257,7 @@ export default function AdminContactsPage() {
                   <Mail className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs text-muted-foreground">Email</p>
-                    <p className="text-sm font-medium text-foreground truncate">{viewContact.email}</p>
+                    <p className="text-sm font-medium text-foreground break-all">{viewContact.email}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/40 border border-border">
@@ -288,9 +290,9 @@ export default function AdminContactsPage() {
                 </div>
               </div>
 
-              <div className="flex gap-2 pt-2">
+              <div className="flex flex-col gap-2 pt-2 sm:flex-row">
                 <Button
-                  className="flex-1"
+                  className="w-full sm:flex-1"
                   onClick={() => window.open(`mailto:${viewContact.email}?subject=Re: ${viewContact.subject}`)}
                 >
                   <Mail className="w-4 h-4 mr-2" />
@@ -298,6 +300,7 @@ export default function AdminContactsPage() {
                 </Button>
                 <Button
                   variant="destructive"
+                  className="w-full sm:w-auto"
                   onClick={() => { handleDelete(viewContact._id); setViewContact(null) }}
                 >
                   <Trash2 className="w-4 h-4" />

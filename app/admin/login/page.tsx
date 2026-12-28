@@ -212,7 +212,7 @@ const handleLogin = async (e: React.FormEvent) => {
             }}
           >
             <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#9FE1CB", display: "inline-block" }} />
-            A² Admin Portal
+            AH Admin Portal
           </div>
           <p style={{ fontSize: 36, fontWeight: 500, color: "#fff", margin: "0 0 14px", lineHeight: 1.2 }}>
             Manage everything<br />from one place
@@ -263,7 +263,7 @@ const handleLogin = async (e: React.FormEvent) => {
                 fontSize: 22, fontWeight: 500, color: "#EEEDFE",
               }}
             >
-              A²
+              AH
             </div>
           </div>
 

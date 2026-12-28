@@ -24,7 +24,7 @@ export function FloatingParticles() {
       color: string
     }> = []
 
-    const colors = ["#14b8a6", "#fb923c"]
+    const colors = ["#00f5ff", "#ff2bd6", "#7c3cff", "#39ff88"]
 
     for (let i = 0; i < 30; i++) {
       particles.push({
@@ -51,7 +51,9 @@ export function FloatingParticles() {
         ctx.beginPath()
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
         ctx.fillStyle = particle.color
-        ctx.globalAlpha = 0.5
+        ctx.globalAlpha = 0.75
+        ctx.shadowBlur = 16
+        ctx.shadowColor = particle.color
         ctx.fill()
       })
 
@@ -66,8 +68,9 @@ export function FloatingParticles() {
             ctx.beginPath()
             ctx.moveTo(p1.x, p1.y)
             ctx.lineTo(p2.x, p2.y)
-            ctx.strokeStyle = "#14b8a6"
-            ctx.globalAlpha = ((150 - distance) / 150) * 0.3
+            ctx.strokeStyle = "#00f5ff"
+            ctx.shadowBlur = 0
+            ctx.globalAlpha = ((150 - distance) / 150) * 0.22
             ctx.lineWidth = 1
             ctx.stroke()
           }

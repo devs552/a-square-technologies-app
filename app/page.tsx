@@ -28,6 +28,7 @@ import { AnimatedCard, FadeInScale } from "@/components/animated-card"
 import { FloatingParticles } from "@/components/floating-particles"
 import { StaggerContainer, StaggerItem } from "../components/stagger"
 import { AnimatedCounter } from "../components/animated-counter"
+import ChatWidget from "@/components/chat/ChatWidget"
 
 export default function HomePage() {
   return (
@@ -57,7 +58,7 @@ export default function HomePage() {
                 Where Innovation Meets Technology Excellence
               </h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                A Square Technologies delivers cutting-edge solutions that transform businesses through cloud
+                A Sqaure Hub delivers cutting-edge solutions that transform businesses through cloud
                 computing, AI, cybersecurity, and digital innovation.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -125,9 +126,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <AnimatedCard>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">About A Square Technologies</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">About A Sqaure Hub</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Founded with a vision to revolutionize the technology landscape, A Square Technologies has emerged as
+                Founded with a vision to revolutionize the technology landscape, A Sqaure Hub has emerged as
                 a trusted partner for businesses seeking digital transformation. We combine deep technical expertise
                 with innovative thinking to deliver solutions that drive real business value.
               </p>
@@ -157,7 +158,7 @@ export default function HomePage() {
               <div className="absolute -inset-2 bg-gradient-to-tr from-primary/30 to-accent/30 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <img
                 src="/modern-tech-office-workspace-with-computers-and-co.jpg"
-                alt="A Square Technologies Office"
+                alt="A Sqaure Hub Office"
                 className="relative rounded-lg shadow-2xl hover:scale-105 transition-transform duration-500"
               />
             </AnimatedCard>
@@ -325,7 +326,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <FadeInScale>
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Why Choose A Square Technologies?</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Why Choose A Sqaure Hub?</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 We deliver excellence through innovation, expertise, and unwavering commitment to client success.
               </p>
@@ -388,7 +389,7 @@ export default function HomePage() {
             {[
               {
                 quote:
-                  "A Square Technologies rebuilt our cloud infrastructure and cut our operational costs by 40% in six months.",
+                  "A Sqaure Hub rebuilt our cloud infrastructure and cut our operational costs by 40% in six months.",
                 name: "Sarah Chen",
                 role: "CTO, NexaCorp",
               },
@@ -479,6 +480,7 @@ export default function HomePage() {
             </div>
           </FadeInScale>
         </div>
+       
       </section>
 
       <Footer />
